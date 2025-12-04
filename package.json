@@ -20,6 +20,7 @@
     "@fullcalendar/interaction": "^6.1.19",
     "@fullcalendar/vue3": "^6.1.19",
     "@tailwindcss/vite": "^4.1.17",
+    "@vueuse/core": "^14.1.0",
     "flyonui": "^2.4.1",
     "fullcalendar": "^6.1.19",
     "pinia": "^3.0.4",
