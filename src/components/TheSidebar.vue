@@ -1,13 +1,9 @@
 <script setup>
-import TheLogo from './TheLogo.vue';
+import MainSidebar from '@/views/MainSidebar.vue';
+import { useWindowSize } from '@vueuse/core';
+import { useRoute } from 'vue-router';
 
 defineProps({
-    menus: {
-        type: Array,
-        required: true,
-        default: () => []
-    },
-    // Menambahkan prop user agar avatar dinamis
     user: {
         type: Object,
         default: () => ({
@@ -16,32 +12,21 @@ defineProps({
         })
     }
 })
+
+const { width } = useWindowSize();
+const route = useRoute();
 </script>
 
 <template>
     <aside
         id="logo-sidebar"
-        class="hidden sm:flex flex-col w-64 h-screen fixed left-0 top-0 border-r border-base-200 bg-base-100 z-20"
+        class="hidden sm:flex flex-col w-64 md:w-72 xl:w-80 h-screen fixed left-0 top-0 border-r border-base-200 bg-base-100 z-20"
         aria-label="Sidebar"
     >
-        <div class="h-16 flex items-center px-4 border-b border-base-200">
-            <TheLogo />
-        </div>
-
-        <div class="flex-1 overflow-y-auto py-4 px-2">
-            <ul class="menu p-0 gap-1">
-                <li v-for="(menu, index) in menus" :key="index">
-                    <RouterLink
-                        :to="menu.route"
-                        active-class="active bg-primary/10 text-primary"
-                        class="rounded-lg"
-                    >
-                        <span :class="[menu.icon, 'size-5']"></span>
-                        {{ menu.label }}
-                    </RouterLink>
-                </li>
-            </ul>
-        </div>
+        <template v-if="width >= 640">
+            <MainSidebar v-if="route.name === 'detail'" />
+            <RouterView v-else />
+        </template>
 
         <div class="p-4 border-t border-base-200">
             <RouterLink
