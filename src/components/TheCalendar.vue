@@ -4,15 +4,22 @@ import FullCalendar from '@fullcalendar/vue3'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
 
+const getAspectRatio = () => {
+    return window.innerWidth < 1024 ? 0.55 : window.innerWidth < 1280 ? 0.65 : 0.90;
+}
+
 const eventDay = new Date();
 
 const calendarOptions = ref({
     plugins: [ dayGridPlugin, interactionPlugin ],
     initialView: 'dayGridMonth',
+    // Tambahkan aspectRatio di sini.
+    // Default 1.35. Coba naikkan ke 1.5 atau 2 agar kalender lebih pendek (wide).
+    aspectRatio: getAspectRatio(),
     headerToolbar: {
-        left: 'prev,next today',
-        center: 'title',
-        right: 'dayGridMonth,dayGridDay,dayGridWeek',
+        left: 'prev,next',
+        center: null,
+        right: 'today'
     },
     selectable: true,
     events: [
@@ -26,10 +33,5 @@ const calendarOptions = ref({
 </script>
 
 <template>
-    <div class="overflow-auto">
-        <div class="w-full min-w-xl">
-            <FullCalendar :options="calendarOptions" />
-        </div>
-    </div>
+    <FullCalendar :options="calendarOptions" />
 </template>
-
