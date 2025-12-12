@@ -1,1 +1,0 @@
-import{_ as t}from"./TheHeaderSidebar-h2aUJVMS.js";import{d as o,c as s,a as n,e as a,F as r,o as c}from"./index-Bui_yj4P.js";const d=o({__name:"MyEventView",setup(i){return(l,e)=>(c(),s(r,null,[n(t,{title:"Notifications"}),e[0]||(e[0]=a("div",{class:"flex-1 overflow-y-auto p-4 space-y-2"},[a("div",{class:"bg-neutral/10 p-2 rounded"})],-1))],64))}});export{d as default};

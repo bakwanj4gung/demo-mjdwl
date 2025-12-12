@@ -1,0 +1,1 @@
+import{_ as t}from"./TheHeaderSidebar-3NYQ-_h1.js";import{g as o,c as s,a as n,b as a,F as r,o as c}from"./index-Bf-aUOp2.js";const f=o({__name:"MyEventView",setup(i){return(l,e)=>(c(),s(r,null,[n(t,{title:"Notifications"}),e[0]||(e[0]=a("div",{class:"flex-1 overflow-y-auto p-4 space-y-2"},[a("div",{class:"bg-neutral/10 p-2 rounded"})],-1))],64))}});export{f as default};

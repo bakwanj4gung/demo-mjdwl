@@ -1,1 +1,0 @@
-import{_ as o}from"./TheHeaderSidebar-h2aUJVMS.js";import{d as t,c as s,a as r,e as a,F as n,o as i}from"./index-Bui_yj4P.js";const f=t({__name:"NotificationSidebar",setup(c){return(l,e)=>(i(),s(n,null,[r(o,{title:"Notifications"}),e[0]||(e[0]=a("div",{class:"flex-1 overflow-y-auto p-4 space-y-2"},[a("div",{class:"bg-neutral/10 p-2 rounded"})],-1))],64))}});export{f as default};
